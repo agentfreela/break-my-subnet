@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://entrypoint-finney.opentensor.ai https://bittensor-finney.api.onfinality.io https://archive.chain.opentensor.ai; base-uri 'none'; form-action 'none'">
+<title>Break My Subnet: find the line that pays cheaters</title>
+<meta name="description" content="Paste a Bittensor subnet's scoring code. See who can cheat it, which line pays them and which change stops it, before you spend TAO.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://break-my-subnet.wyyagency.workers.dev/">
+<meta property="og:title" content="Break My Subnet">
+<meta property="og:description" content="Paste your subnet’s scoring code and we try to cheat it. You see the line that pays the cheater and get a change that stops it.">
+<meta property="og:image" content="https://break-my-subnet.wyyagency.workers.dev/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="src/app/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#verdict">Skip to the result</a>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="28" height="28">Break My Subnet</a>
+  <div class="top-actions">
+    <a class="button" href="https://github.com/agentfreela/break-my-subnet">Code</a>
+    <button class="button" type="button" id="link">Copy link</button>
+    <details class="menu"><summary class="button is-menu">Report</summary>
+      <div class="menu-list"><button type="button" data-report="md">Markdown</button><button type="button" data-report="json">JSON</button></div>
+    </details>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Paste your scoring code. <br>We try to cheat it.</h1>
+    <p>A Bittensor subnet pays its miners by a few lines of Python like these. When cheating pays better than working, miners cheat. Find out here first, before you spend TAO on a subnet.</p>
+  </div>
+
+  <div class="bench">
+    <div class="bench-code">
+      <section class="panel is-code" aria-label="Scoring code">
+        <div class="tabs" role="group" aria-label="Which code to test">
+          <button type="button" data-tab="inference" aria-pressed="true">Inference</button>
+          <button type="button" data-tab="data" aria-pressed="false">Data</button>
+          <button type="button" data-tab="competition" aria-pressed="false">Competition</button>
+          <button type="button" data-tab="own" aria-pressed="false">Your code</button>
+        </div>
+        <div class="code-head">
+          <p id="about">Miners answer requests. Being right counts 70%, being fast 30%.</p>
+          <div class="versions" id="versions" role="group" aria-label="Which version to show" hidden>
+            <button type="button" data-version="before" aria-pressed="true">Original</button>
+            <button type="button" data-version="after" aria-pressed="false">With the fix</button>
+          </div>
+          <span class="takes" id="takes"></span>
+        </div>
+        <div id="editor"></div>
+        <div class="inputs" id="inputs" hidden>
+          <h2>What the code receives</h2>
+          <div class="inputs-list" id="inputs-list"></div>
+          <ul class="inputs-new" id="inputs-new"></ul>
+        </div>
+      </section>
+
+      <section class="panel changes" id="changes" aria-labelledby="changes-title" hidden>
+        <h2 id="changes-title"></h2>
+        <p class="hint" id="changes-hint"></p>
+        <ul id="changes-list"></ul>
+        <div class="commands" id="commands" hidden>
+          <div class="commands-head"><h3>To change the settings, the owner runs</h3><button class="link" type="button" id="commands-copy">Copy</button></div>
+          <pre id="commands-text"></pre>
+        </div>
+      </section>
+
+      <section class="panel is-votes" aria-labelledby="subnet-title">
+        <h2 id="subnet-title">Who votes on the scores</h2>
+        <div id="subnet"></div>
+      </section>
+    </div>
+
+    <div class="bench-result">
+      <section class="verdict is-idle" id="verdict" aria-live="polite">
+        <h2 id="verdict-title">Trying to cheat it</h2>
+        <p id="verdict-text">We run the code against every cheat we know and keep the one that pays best.</p>
+        <p id="verdict-quality" hidden></p>
+        <div class="verdict-actions">
+          <button class="button is-main" type="button" id="fix" hidden>Find a fix</button>
+          <button class="button is-main" type="button" id="use" hidden>Use this code</button>
+          <div class="progress" id="progress" role="status" hidden><span class="progress-track"></span><span id="progress-text"></span></div>
+          <p class="notice" id="notice"></p>
+        </div>
+      </section>
+
+      <section class="panel is-payout" aria-labelledby="payout-title">
+        <div class="payout-head">
+          <h2 id="payout-title">Who gets every 100 tokens the subnet pays</h2>
+          <h2 class="payout-ratio">Cheating pays</h2>
+          <ul class="legend">
+            <li class="is-cheats">Cheaters</li><li class="is-miners">Honest miners</li><li class="is-validators">Validators</li><li class="is-owner">Subnet owner</li>
+            <li class="is-fair">What honest work would pay the cheaters</li>
+          </ul>
+        </div>
+        <div id="payout"></div>
+      </section>
+
+      <section class="panel is-cases" id="cases" aria-labelledby="cases-title" hidden>
+        <h2 id="cases-title">Edge cases</h2>
+        <ul id="cases-list"></ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <section>
+    <h2>Checked against the network</h2>
+    <p>Our copy of the consensus replayed the latest epoch of all 144 live subnets on 26 December 2026. Across 35,612 accounts, no result was off by more than 0.35%.</p>
+  </section>
+  <section>
+    <h2>What the test assumes</h2>
+    <p>Twelve honest miners, eight validators and what the work costs them, all listed in the report. It finds cheats that pay, but passing here does not prove a rule safe.</p>
+  </section>
+  <section>
+    <h2>Your code stays here</h2>
+    <p>It runs in this page and is never sent anywhere. The same test runs <a href="https://github.com/agentfreela/break-my-subnet">in a terminal and in GitHub Actions</a>, with a file per attack if you want to add your own.</p>
+  </section>
+</footer>
+<noscript><p class="noscript">This page runs the test in your browser, so it needs JavaScript.</p></noscript>
+</body>
+</html>

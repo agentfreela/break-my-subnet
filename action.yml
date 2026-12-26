@@ -1,0 +1,22 @@
+name: Break My Subnet
+description: Try to cheat a subnet's scoring rule on every pull request, mark the line that leaks and suggest a fix
+branding:
+  icon: shield
+  color: red
+inputs:
+  file:
+    description: Python file with the scoring function
+    required: true
+  function:
+    description: Name of the function to test, when the file has several
+  signals:
+    description: What a parameter measures when its name does not say so, as name=signal, separated by spaces
+  assumptions:
+    description: Assumptions to change, as name=value, separated by spaces
+  attacks:
+    description: Files with attacks of your own, separated by spaces
+  subnet:
+    description: Number of the live subnet whose validators and settings to use
+runs:
+  using: node24
+  main: bin/action.js
